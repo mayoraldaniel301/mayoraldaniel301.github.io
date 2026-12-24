@@ -1,636 +1,86 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Mayoral — Desarrollo web · Rust · React · IA</title>
 <meta name="description" content="Portfolio de Daniel Mayoral: autor de MiDrive, 8 certificaciones de IA, Rust, React y automatización.">
-<style>
-:root{--bg:#05070f;--panel:#0b1226;--line:#ffffff1f;--txt:#e8edf7;--mut:#9aa7c2;--a:#38bdf8;--b:#2dd4bf;--c:#a78bfa;--d:#f472b6}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);overflow-x:clip;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--a);color:#04101f}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--d));z-index:60}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;pointer-events:none;opacity:.55;will-change:transform}
-.o1{width:56vw;height:56vw;max-width:720px;max-height:720px;background:#0c4a6e;top:-18vw;left:-14vw}
-.o2{width:48vw;height:48vw;max-width:620px;max-height:620px;background:#134e4a;top:34vh;right:-18vw}
-.o3{width:52vw;height:52vw;max-width:680px;max-height:680px;background:#3b0764;bottom:-24vw;left:22vw;opacity:.4}
-#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
-#glow{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#38bdf82e,transparent 65%);transform:translate(-50%,-50%);left:-999px}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(18px,5vw,56px);backdrop-filter:blur(16px);background:#05070fb3;border-bottom:1px solid var(--line)}
-.logo{font-weight:900;letter-spacing:.04em;color:#fff;font-size:1.05rem;white-space:nowrap}
-.logo i{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .links{display:flex;gap:clamp(12px,3vw,34px)}
-nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:.95rem;position:relative;transition:color .25s}
-nav a:hover{color:#fff}
-nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
-nav a:hover::after{width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 70px;position:relative}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--b);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin-bottom:26px}
-.kicker::before{content:"";width:44px;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}
-h1{font-size:clamp(3rem,10.5vw,7.6rem);line-height:.98;font-weight:900;letter-spacing:-.03em;color:#fff}
-h1 .grad{background:linear-gradient(92deg,var(--a) 0%,var(--b) 38%,var(--c) 72%,var(--d) 105%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
-@keyframes shine{to{background-position:100% 0}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(28px,6vw,80px);align-items:center}
-.typing{color:var(--a);font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;min-height:1.7em;margin:26px 0 14px}
-.cursor{display:inline-block;width:3px;height:1em;background:var(--b);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{color:var(--mut);font-size:clamp(1.02rem,1.6vw,1.18rem);max-width:600px}
-.lead strong{color:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .25s,box-shadow .25s;will-change:transform}
-.btn.solid{background:linear-gradient(92deg,#0284c7,#0d9488);color:#fff;box-shadow:0 14px 38px #0284c755}
-.btn.solid:hover{transform:translateY(-4px);box-shadow:0 22px 48px #0d948866}
-.btn.ghost{border:1.5px solid #38bdf888;color:#7dd3fc;background:#38bdf80d}
-.btn.ghost:hover{transform:translateY(-4px);border-color:var(--a);color:#fff}
-.photo-wrap{position:relative;justify-self:center;width:min(340px,78vw)}
-.photo-wrap::before{content:"";position:absolute;inset:-14px;border-radius:38px;background:conic-gradient(from 140deg,var(--a),var(--b),var(--c),var(--d),var(--a));filter:blur(26px);opacity:.55;animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.photo-wrap img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:34px;border:1px solid #ffffff33;box-shadow:0 40px 90px #000c;animation:float 6s ease-in-out infinite;display:block}
-@keyframes float{50%{transform:translateY(-12px)}}
-.badge-float{position:absolute;z-index:2;background:#0b1226e6;border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:16px;padding:10px 16px;font-weight:800;color:#fff;box-shadow:0 18px 40px #000a;font-size:.92rem}
-.badge-float small{display:block;color:var(--mut);font-weight:600}
-.bf1{left:-26px;bottom:34px;animation:float 5s ease-in-out infinite}
-.bf2{right:-18px;top:26px;animation:float 7s ease-in-out infinite reverse}
-.scroll-hint{margin-top:64px;color:var(--mut);font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.scroll-hint::after{content:"";flex:0 0 64px;height:1px;background:linear-gradient(90deg,var(--a),transparent);animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:#ffffff06;padding:18px 0;transform:rotate(-1.1deg) scale(1.02)}
-.mtrack{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
-.marquee:hover .mtrack{animation-play-state:paused}
-.mtrack span{font-size:clamp(1.1rem,2.6vw,1.7rem);font-weight:900;letter-spacing:.06em;color:#ffffff2e;padding:0 26px;white-space:nowrap;text-transform:uppercase}
-.mtrack span b{color:var(--b);font-weight:900}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:clamp(76px,11vw,130px) 0 0}
-.sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:clamp(30px,5vw,52px);flex-wrap:wrap}
-.sec-num{font-family:ui-monospace,Consolas,monospace;color:var(--b);font-weight:700;font-size:1rem}
-h2{font-size:clamp(2.1rem,5.6vw,3.7rem);font-weight:900;letter-spacing:-.025em;color:#fff;line-height:1.05}
-.sec-head::after{content:"";flex:1;min-width:60px;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-.stat{position:relative;background:linear-gradient(160deg,#101b3a,#0a1128);border:1px solid var(--line);border-radius:24px;padding:32px 26px;overflow:hidden;transition:transform .35s,border-color .35s;transform-style:preserve-3d;will-change:transform}
-.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 200px at var(--mx,50%) var(--my,0%),#38bdf82b,transparent 65%);opacity:0;transition:opacity .35s}
-.stat:hover::before{opacity:1}
-.stat:hover{border-color:#38bdf877}
-.stat b{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:900;line-height:1;background:linear-gradient(92deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:10px}
-.stat span{color:var(--mut);font-weight:600}
-.card{background:linear-gradient(165deg,#0e1834f2,#0a1128f2);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,44px);position:relative;overflow:hidden}
-.about p{font-size:clamp(1.05rem,1.8vw,1.28rem);color:#c7d2e8;max-width:860px}
-.about p+p{margin-top:18px}
-.about .hl{color:#fff;font-weight:800}
-.project{padding:0;transform-style:preserve-3d;will-change:transform;transition:border-color .35s}
-.project:hover{border-color:#38bdf877}
-.project .shot{overflow:hidden;position:relative}
-.project .shot img{width:100%;display:block;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.project:hover .shot img{transform:scale(1.055)}
-.project .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a1128)}
-.project .body{padding:clamp(26px,4vw,44px);padding-top:8px}
-.project h3{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:12px}
-.project p{color:var(--mut);max-width:820px;font-size:1.05rem}
-.project .links{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 26px;font-weight:800}
-a{color:#7dd3fc;text-decoration:none}
-a:hover{color:#fff}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.tags span{background:#12234d;border:1px solid #38bdf83d;color:#bae6fd;border-radius:999px;padding:8px 17px;font-weight:700;font-size:.93rem;transition:.25s;cursor:default}
-.tags span:hover{background:linear-gradient(92deg,#0284c7,#0d9488);color:#fff;transform:translateY(-3px) scale(1.04);border-color:transparent}
-.tl{position:relative;margin-left:8px;padding-left:38px}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--a),var(--b),var(--c))}
-.tl .item{position:relative;padding:0 0 38px}
-.tl .item:last-child{padding-bottom:4px}
-.tl .item::before{content:"";position:absolute;left:-38px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a);box-shadow:0 0 20px #38bdf8aa}
-.tl b{color:#fff;font-size:1.22rem;display:block;margin-bottom:4px}
-.tl p{color:var(--mut);max-width:700px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.cert{position:relative;background:linear-gradient(160deg,#101b3a,#0a1128);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:border-color .35s}
-.cert::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 190px at var(--mx,50%) var(--my,0%),#2dd4bf26,transparent 65%);opacity:0;transition:opacity .35s}
-.cert:hover::before{opacity:1}
-.cert:hover{border-color:#2dd4bf77}
-.cert .n{font-family:ui-monospace,Consolas,monospace;color:#ffffff30;font-weight:900;font-size:2rem;line-height:1;display:block;margin-bottom:16px}
-.cert b{color:#fff;font-size:1.14rem;display:block;line-height:1.35}
-.cert small{color:var(--mut);font-weight:600}
-.skills .tags{margin-top:0}
-.skills .tags span{font-size:1.02rem;padding:12px 22px}
-iframe{border:0;border-radius:22px;width:100%;display:block;box-shadow:0 30px 70px #000a}
-.music-note{color:var(--mut);margin-top:14px}
-.term{background:#020617;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 36px 80px #000b}
-.term-bar{display:flex;gap:8px;align-items:center;padding:14px 20px;background:#0b1226;border-bottom:1px solid var(--line)}
-.term-bar i{width:12px;height:12px;border-radius:50%}
-.term-bar i:nth-child(1){background:#f87171}.term-bar i:nth-child(2){background:#fbbf24}.term-bar i:nth-child(3){background:#34d399}
-.term-bar span{margin-left:10px;color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
-.term-body{padding:clamp(22px,4vw,36px);font-family:ui-monospace,Consolas,monospace;font-size:clamp(.95rem,1.7vw,1.08rem)}
-.term-body .cmd{color:#4ade80;font-weight:700}
-.term-body .out{color:#e2e8f0;margin:6px 0 18px}
-.demo{text-align:left}
-.demo .frase{font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:900;color:#fff;min-height:1.5em;margin:20px 0 26px;letter-spacing:-.01em}
-.demo button{padding:16px 34px;border:0;border-radius:999px;background:linear-gradient(92deg,#0284c7,#0d9488);color:#fff;font-weight:900;font-size:1.05rem;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 16px 40px #0284c755;font-family:inherit}
-.demo button:hover{transform:translateY(-3px) scale(1.02)}
-.demo button:active{transform:scale(.97)}
-.demo pre{margin-top:24px;color:#7dd3fc;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;min-height:1.4em}
-.method .cert b{font-size:1.2rem;margin-bottom:8px}
-.method .cert p{color:var(--mut)}
-.contact{text-align:center;padding:clamp(52px,8vw,90px) clamp(24px,5vw,60px)}
-.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at 50% 0%,#38bdf833,transparent 70%)}
-.contact h3{position:relative;font-size:clamp(2.4rem,6.4vw,4.4rem);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.02}
-.contact p{position:relative;color:var(--mut);font-size:1.12rem;margin:18px auto 6px;max-width:560px}
-.contact .btns{justify-content:center;position:relative}
-footer{margin-top:clamp(80px,11vw,130px);border-top:1px solid var(--line);padding:36px 0 46px;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600}
-.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
-.reveal.left{transform:translateX(-54px)}
-.reveal.right{transform:translateX(54px)}
-.reveal.zoom{transform:scale(.93) translateY(26px)}
-.reveal.on{opacity:1;transform:none}
-@media(max-width:820px){
-.hero-grid{grid-template-columns:minmax(0,1fr)}
-.photo-wrap{order:-1;width:min(250px,68vw)}
-.bf1{left:-8px}.bf2{right:-6px}
-nav .links a:nth-child(1),nav .links a:nth-child(3){display:none}
-.reveal.left,.reveal.right{transform:translateY(44px)}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
-}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,900&family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CoDZ5tLx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Rqm0z4NW.css">
+</head><body>
+<div id="preloader"><div class="pre-name">DANIEL MAYORAL</div><div class="pre-num">0%</div><div class="pre-bar"><i></i></div></div>
+<div id="cursor"></div><div id="cursor-ring"></div><div id="progress"></div><div id="curtain"></div>
+<header><a class="logo" href="#inicio">DM<span>.</span></a><nav>
+<a href="#proyecto">Proyecto</a><a href="#certificaciones">Certificaciones</a><a href="#musica">Música</a><a href="#contacto">Contacto</a>
+<a class="nav-cta" href="https://www.linkedin.com/in/daniel-mayoral-dev/">LinkedIn ↗</a></nav></header>
+<main>
+<section id="inicio" class="hero"><canvas id="gl"></canvas><div class="hero-shade"></div>
+<div class="hero-inner"><p class="kicker reveal-hero">PORTFOLIO · 2026 · ESPAÑA</p>
+<h1><span class="line"><span>HOLA, SOY</span></span><span class="line grad"><span>DANIEL</span></span><span class="line outline"><span>MAYORAL</span></span></h1>
+<p class="typing reveal-hero"><span id="typed"></span><i class="caret"></i></p>
+<p class="lead reveal-hero">Desarrollo web junior. Construyo proyectos pequeños en público: primero MiDrive, mi nube personal, y ahora LetraSync. Código, IA y vídeo, todo junto.</p>
+<div class="btns reveal-hero"><a class="btn magnetic" href="https://github.com/mayoraldaniel301">Ver mi GitHub</a><a class="btn ghost magnetic" href="#proyecto">Ver proyecto ↓</a></div></div>
+<figure class="hero-photo reveal-hero"><img src="./foto.jpg" alt="Daniel Mayoral">
+<figcaption class="badge b1">MiDrive v0.1.2 publicada</figcaption><figcaption class="badge b2">8 certificaciones de IA</figcaption></figure>
+<div class="scroll-hint">SCROLL ↓</div></section>
 
-#loader{position:fixed;inset:0;z-index:100;background:#04060d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:transform .9s cubic-bezier(.76,0,.24,1)}
-#loader.done{transform:translateY(-101%)}
-#loader .pct{font-size:clamp(4rem,14vw,9rem);font-weight:900;color:#fff;line-height:1}
-#loader .pct i{font-style:normal;color:var(--b)}
-#loader small{color:var(--mut);letter-spacing:.3em;text-transform:uppercase;font-weight:700}
-.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
-#cursor,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
-#cursor{width:8px;height:8px;background:var(--b);transform:translate(-50%,-50%)}
-#ring{width:38px;height:38px;border:1.5px solid #2dd4bf88;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
-#ring.big{width:66px;height:66px;border-color:var(--a)}
-@media(pointer:fine){#cursor,#ring{display:block}}
-.line-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.line-mask>span{display:block;transform:translateY(115%);animation:lineup 1.1s cubic-bezier(.16,1,.3,1) forwards}
-.line-mask:nth-child(2)>span{animation-delay:.14s}
-@keyframes lineup{to{transform:none}}
-.manifesto{font-size:clamp(1.9rem,5.4vw,4rem);font-weight:900;line-height:1.18;letter-spacing:-.02em;color:#fff;max-width:1020px}
-.manifesto .w{opacity:.13;transition:opacity .35s}
-.manifesto .w.lit{opacity:1}
-.manifesto .acc{background:linear-gradient(92deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats .stat:first-child{grid-column:span 2}
-@media(max-width:640px){.stats .stat:first-child{grid-column:span 1}}
-.method .grid{display:block}
-.method .cert{position:sticky;top:96px;margin-bottom:18px;min-height:170px}
-.method .cert:nth-child(2){top:112px}.method .cert:nth-child(3){top:128px}
-.method .cert:nth-child(4){top:144px}.method .cert:nth-child(5){top:160px}.method .cert:nth-child(6){top:176px}
-.sec-num{min-width:3.2ch}
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
 
-/* === Nivel 3D / cinematográfico === */
-.hero{isolation:isolate}
-.hero>*{position:relative;z-index:2}
-#webgl{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
-#webgl.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;left:50%;transform:translateX(-50%);width:100vw;z-index:1;pointer-events:none;background:radial-gradient(900px 520px at 72% 42%,transparent 30%,#05070fb8 78%),linear-gradient(180deg,#05070f66,transparent 32%,transparent 68%,#05070f)}
-.sec-line{height:2px;margin:-18px 0 44px;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),transparent);transform-origin:left;transform:scaleX(0)}
-.card,.cert,.stat,.term{box-shadow:0 30px 70px #00000059,inset 0 1px 0 #ffffff14}
-h2{text-shadow:0 10px 44px #38bdf82e}
-.photo-wrap img{will-change:transform}
-@media(max-width:820px){#webgl{opacity:0}#webgl.on{opacity:.75}}
+<section class="manifiesto"><p id="manifiesto">Aprendo construyendo. Cada proyecto sale en público, con tests, auditoría y release. Sin humo: código que funciona y se puede tocar.</p></section>
 
-/* === LOCURA AWWWARDS v3 === */
-.hshow{overflow:hidden}.htrack{display:flex;gap:22px;width:max-content;padding:10px 4px 26px}
-.hpanel{width:min(78vw,520px);flex:none;border-radius:26px;padding:34px;background:linear-gradient(150deg,#0b1226,#111c3f);border:1px solid #38bdf855;box-shadow:0 30px 80px #0009}
-.hpanel b{font-size:clamp(2rem,6vw,3.6rem);line-height:1;display:block;background:linear-gradient(90deg,#7dd3fc,#2dd4bf,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hpanel p{color:#cbd5e1;margin-top:14px;font-size:1.05rem}
-.kinetic{font-size:clamp(3rem,11vw,9rem);font-weight:900;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
-.kinetic span{display:inline-block}
-#shader{width:100%;height:min(62vh,520px);display:block;border-radius:26px;border:1px solid #38bdf855}
-#curtain{position:fixed;inset:0;background:linear-gradient(120deg,#0284c7,#0d9488,#a21caf);z-index:200;transform:scaleY(0);transform-origin:top;pointer-events:none}
-#snd{position:fixed;right:18px;bottom:18px;z-index:150;border:1px solid #38bdf8;background:#020617cc;color:#e0f2fe;border-radius:999px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(8px)}
-.confetti{position:fixed;top:-12px;z-index:210;width:9px;height:14px;pointer-events:none}
-@media(max-width:820px){.hpanel{width:84vw;padding:24px}#shader{height:44vh}}
-</style></head><body>
-<div id="loader"><div class="pct"><span id="pct">0</span><i>%</i></div><small>Daniel Mayoral</small></div><div class="grain"></div><div id="cursor"></div><div id="ring"></div><div id="bar"></div><div class="orb o1" data-par=".12"></div><div class="orb o2" data-par="-.08"></div><div class="orb o3" data-par=".06"></div>
-<canvas id="stars"></canvas><div id="glow"></div>
-<nav><span class="logo">DM <i>·</i> Daniel Mayoral</span><span class="links"><a href="#proyecto">Proyecto</a><a href="#certs">Certificaciones</a><a href="#musica">Música</a><a href="https://www.linkedin.com/in/daniel-mayoral-dev/">LinkedIn</a></span></nav>
-<div class="wrap">
-<header class="hero"><div class="hero-grid">
-<div>
-<p class="kicker">Portfolio · 2026</p>
-<h1><span class="line-mask"><span>Hola, soy</span></span><span class="line-mask"><span class="grad">Daniel Mayoral</span></span></h1>
-<p class="typing"><span id="type"></span><span class="cursor"></span></p>
-<p class="lead">Creador empezando a construir proyectos pequeños, un proyecto cada vez. Autor de <strong>MiDrive</strong>, mi nube personal autoalojada, y editor de vídeo en mis ratos libres.</p>
-<div class="btns"><a class="btn solid" href="https://github.com/mayoraldaniel301">Ver mi GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/daniel-mayoral-dev/">Conectar en LinkedIn</a></div>
-</div>
-<div class="photo-wrap"><img src="foto.jpg" alt="Daniel Mayoral">
-<div class="badge-float bf1">8<small>certificaciones de IA</small></div>
-<div class="badge-float bf2">MiDrive<small>v0.1.2 publicada</small></div>
-</div>
-</div>
-<p class="scroll-hint">Desliza para verlo todo</p>
-</header>
-</div>
-<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
-<div class="wrap">
+<section class="stats">
+<div class="stat"><b data-count="8">0</b><span>certificaciones de IA</span></div>
+<div class="stat"><b data-count="2">0</b><span>proyectos publicados</span></div>
+<div class="stat"><b data-count="395">0</b><span>pruebas en MiDrive</span></div>
+<div class="stat"><b data-count="15">0</b><span>aptitudes en LinkedIn</span></div></section>
 
+<section id="sobre" class="sec"><h2><em>01</em>Sobre mí</h2><div class="cols">
+<p>Soy Daniel, creador empezando en el desarrollo web. Aprendo construyendo: primero MiDrive, mi nube personal, y ahora más proyectos pequeños en público. Me muevo entre el código (Rust, React, TypeScript), la automatización y la IA, que uso a diario y en la que ya sumo ocho certificaciones.</p>
+<p>Fuera del código soy editor de vídeo y creador de contenido musical, así que junto dos mundos: programar y crear. Busco aprender de gente del sector y conectar con quien construye cosas.</p></div></section>
 
-<section aria-label="Manifiesto"><p class="manifesto" id="manifesto">Aprendo <span class="acc">construyendo</span>: proyectos pequeños, en público, uno cada vez. Código, automatización e IA — y vídeo cuando se apaga el editor.</p></section>
-<section aria-label="Cifras"><div class="stats">
-<div class="stat tilt reveal"><b data-n="8">0</b><span>certificaciones de IA</span></div>
-<div class="stat tilt reveal"><b data-n="2">0</b><span>releases de MiDrive</span></div>
-<div class="stat tilt reveal"><b data-n="395">0</b><span>pruebas en verde</span></div>
-<div class="stat tilt reveal"><b data-n="15">0</b><span>aptitudes en LinkedIn</span></div>
-</div></section>
+<section id="proyecto" class="sec"><h2><em>02</em>Proyecto destacado</h2>
+<article class="project tilt"><div class="project-img"><img src="./midrive.jpg" alt="MiDrive"></div>
+<div><h3>MiDrive</h3><p>Tu nube personal en tu PC: servidor de archivos autoalojado en Windows con Rust y SQLite, acceso privado con Tailscale, 2FA, galería, enlaces para compartir y copias de seguridad. Auditado y publicado con release descargable.</p>
+<div class="tags"><span>Rust</span><span>axum</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Tailscale</span></div>
+<div class="btns"><a class="btn" href="https://github.com/mayoraldaniel301/Midrive">Ver en GitHub</a>
+<a class="btn ghost" href="https://github.com/mayoraldaniel301/Midrive/releases/tag/v0.1.2">Descargar v0.1.2</a></div></div></article>
+<article class="project tilt alt"><div><h3>LetraSync</h3><p>Marca los tiempos de la letra de una canción al ritmo y exporta SRT y ASS. Servidor local en Rust, sin cuentas ni internet. Nació de mi propio flujo editando vídeos de letras.</p>
+<div class="tags"><span>Rust</span><span>axum</span><span>SRT</span><span>ASS</span><span>local-first</span></div>
+<div class="btns"><a class="btn" href="https://github.com/mayoraldaniel301/LetraSync">Ver en GitHub</a></div></div>
+<div class="project-img wave"><span>♪</span></div></article></section>
 
-<section>
-<div class="sec-head reveal left"><span class="sec-num">01</span><h2>Sobre mí</h2></div>
-<div class="card about reveal zoom"><p>Soy Daniel, creador empezando en el desarrollo web. Aprendo construyendo: primero <span class="hl">MiDrive</span>, mi nube personal, y ahora más proyectos pequeños en público. Me muevo entre el código (Rust, React, TypeScript), la automatización y la IA, que uso a diario y en la que ya sumo ocho certificaciones.</p>
-<p>Fuera del código soy editor de vídeo y creador de contenido musical, así que junto dos mundos: programar y crear. Busco aprender de gente del sector y conectar con quien construye cosas.</p></div>
-</section>
+<section id="escaparate"><div class="hs-track" id="hs"></div></section>
 
-<section id="proyecto">
-<div class="sec-head reveal left"><span class="sec-num">02</span><h2>Proyecto destacado</h2></div>
-<article class="card project tilt reveal zoom"><div class="shot"><img src="midrive.jpg" alt="MiDrive"></div>
-<div class="body">
-<h3>MiDrive — tu nube personal, en tu PC</h3>
-<p>Servidor de archivos autoalojado en Windows con Rust (axum) + SQLite y PWA en React/TypeScript. Acceso privado con Tailscale, 2FA TOTP, galería con álbumes, carpetas compartidas con enlace de solo lectura, copias de seguridad y una auditoría de seguridad aplicada en la v0.1.2.</p>
-<p class="links"><a href="https://github.com/mayoraldaniel301/Midrive">Código en GitHub →</a><a href="https://github.com/mayoraldaniel301/Midrive/releases">Descargar la última release</a></p>
-<div class="tags"><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Tailscale</span><span>PWA</span><span>2FA</span><span>API REST</span></div>
-</div></article>
-</section>
+<section class="sec"><h2><em>03</em>Mi camino</h2><ol class="timeline">
+<li><b>2026</b><div><h4>Primera certificación de IA</h4><p>Domina la IA con Gemini, con Santander Open Academy y Google.</p></div></li>
+<li><b>2026</b><div><h4>Claude Academy</h4><p>Cuatro insignias de Anthropic: Claude, Claude Code, Cowork y AI Fluency.</p></div></li>
+<li><b>2026</b><div><h4>MiDrive en público</h4><p>Primer proyecto publicado en GitHub, con release, capturas y auditoría de seguridad.</p></div></li>
+<li><b>2026</b><div><h4>LetraSync</h4><p>Segundo proyecto: sincronizar letras al ritmo y exportar subtítulos.</p></div></li>
+<li><b>Ahora</b><div><h4>Construyendo en público</h4><p>Portfolio, LinkedIn y más proyectos pequeños, uno cada vez.</p></div></li></ol></section>
 
-<section>
-<div class="sec-head reveal left"><span class="sec-num">03</span><h2>Mi camino</h2></div>
-<div class="tl">
-<div class="item reveal"><b>2026 · Primeras certificaciones de IA</b><p>Google, Anthropic y Santander Open Academy: ocho en total.</p></div>
-<div class="item reveal"><b>MiDrive v0.1.0</b><p>Primera release pública: mi nube personal sale de mi PC al mundo.</p></div>
-<div class="item reveal"><b>Auditoría y v0.1.2</b><p>Carpetas compartidas y endurecimiento de seguridad tras auditar el código.</p></div>
-<div class="item reveal"><b>Lo siguiente</b><p>Más proyectos pequeños, en público, uno cada vez.</p></div>
-</div>
-</section>
+<section id="certificaciones" class="sec"><h2><em>04</em>Certificaciones de IA</h2><div class="grid" id="certs"></div></section>
 
-<section id="certs">
-<div class="sec-head reveal left"><span class="sec-num">04</span><h2>Certificaciones de IA</h2></div>
-<div class="grid">
-<div class="cert tilt reveal"><span class="n">01</span><b>Claude 101</b><small>Anthropic · Claude Academy</small></div>
-<div class="cert tilt reveal"><span class="n">02</span><b>Claude Code 101</b><small>Anthropic · Claude Academy</small></div>
-<div class="cert tilt reveal"><span class="n">03</span><b>Introduction to Claude Cowork</b><small>Anthropic · Claude Academy</small></div>
-<div class="cert tilt reveal"><span class="n">04</span><b>AI Fluency</b><small>Anthropic · Claude Academy</small></div>
-<div class="cert tilt reveal"><span class="n">05</span><b>Domina la IA con Gemini</b><small>Santander Open Academy · Google</small></div>
-<div class="cert tilt reveal"><span class="n">06</span><b>ChatGPT e IA Generativa</b><small>Santander Open Academy</small></div>
-<div class="cert tilt reveal"><span class="n">07</span><b>IA Esencial: prompting</b><small>Santander Open Academy</small></div>
-<div class="cert tilt reveal"><span class="n">08</span><b>Introducción a la IA generativa</b><small>Google Skills</small></div>
-</div>
-</section>
+<section class="sec"><h2><em>05</em>Aptitudes</h2><div class="skills" id="skills"></div></section>
 
-<section class="skills">
-<div class="sec-head reveal left"><span class="sec-num">05</span><h2>Aptitudes</h2></div>
-<div class="tags reveal"><span>Inteligencia artificial</span><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Automatización</span><span>Git</span><span>API REST</span><span>PWA</span><span>Ingeniería de prompts</span><span>Tailscale</span><span>Edición de vídeo</span></div>
-</section>
+<section id="musica" class="sec"><h2><em>06</em>Lo que suena mientras programo</h2>
+<div class="spotify"><iframe title="Lucho RK en Spotify" src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<p>Lucho RK, en bucle. Si no carga el reproductor, <a href="https://open.spotify.com/artist/1y6tVxTqgNfqxTayfohSKJ">escúchalo en Spotify</a>.</p></div></section>
 
-<section id="musica">
-<div class="sec-head reveal left"><span class="sec-num">06</span><h2>Lo que suena mientras programo</h2></div>
-<div class="reveal zoom"><iframe src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Lucho RK en Spotify"></iframe>
-<p class="music-note">Lucho RK, en bucle. Si no carga el reproductor, <a href="https://open.spotify.com/artist/1y6tVxTqgNfqxTayfohSKJ">escúchalo en Spotify</a>.</p></div>
-</section>
+<section class="sec"><h2><em>07</em>En directo desde mi GitHub</h2>
+<div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>daniel@github — zsh</span></div>
+<p class="cmd">$ daniel --estado</p><p id="gh">Consultando GitHub…</p>
+<p class="cmd">$ daniel --ahora</p><p>Construyendo proyectos pequeños en público. Siguiente: LetraSync v2.</p></div></section>
 
-<section>
-<div class="sec-head reveal left"><span class="sec-num">07</span><h2>En directo desde mi GitHub</h2></div>
-<div class="term reveal zoom"><div class="term-bar"><i></i><i></i><i></i><span>daniel@github — zsh</span></div>
-<div class="term-body">
-<p class="cmd">$ daniel --estado</p>
-<p class="out" id="gh">Consultando GitHub…</p>
-<p class="cmd">$ daniel --ahora</p>
-<p class="out" style="margin-bottom:0">Construyendo proyectos pequeños en público. Siguiente: LetraSync.</p>
-</div></div>
-</section>
+<section class="sec"><h2><em>08</em>Pruébame: mini LetraSync</h2><div class="demo">
+<p>Mi proyecto, en miniatura. Pulsa al ritmo y marca cada frase:</p>
+<p id="frase">Primera frase de la letra…</p>
+<button id="tap" class="btn magnetic">Marcar frase</button>
+<pre id="srt"></pre></div></section>
 
-<section>
-<div class="sec-head reveal left"><span class="sec-num">08</span><h2>Pruébame: mini LetraSync</h2></div>
-<div class="card demo reveal zoom"><p style="color:var(--mut)">Mi próximo proyecto, en miniatura. Pulsa el botón al ritmo y marca cada frase:</p>
-<p class="frase" id="frase">Primera frase de la letra…</p>
-<button id="tap" type="button">Marcar frase</button>
-<pre id="srt"></pre></div>
-</section>
+<section class="sec"><h2><em>09</em>Método de trabajo</h2><div class="metodo" id="metodo"></div></section>
 
-<section class="method">
-<div class="sec-head reveal left"><span class="sec-num">09</span><h2>Método de trabajo</h2></div>
-<div class="grid">
-<div class="cert tilt reveal"><span class="n">01</span><b>Entender</b><p>Qué problema hay y para quién, antes de tocar código.</p></div>
-<div class="cert tilt reveal"><span class="n">02</span><b>Construir</b><p>Primera versión que ya funciona, en pequeño.</p></div>
-<div class="cert tilt reveal"><span class="n">03</span><b>Probar</b><p>Tests automáticos y uso real, como las 395 pruebas de MiDrive.</p></div>
-<div class="cert tilt reveal"><span class="n">04</span><b>Auditar</b><p>Revisión de seguridad antes de publicar, sin prisa.</p></div>
-<div class="cert tilt reveal"><span class="n">05</span><b>Publicar</b><p>Release con notas claras y ZIP listo para usar.</p></div>
-<div class="cert tilt reveal"><span class="n">06</span><b>Mejorar</b><p>Escuchar, corregir y sacar la siguiente versión.</p></div>
-</div>
-</section>
-
-<section>
-<div class="sec-head reveal left"><span class="sec-num">10</span><h2>Contacto</h2></div>
-<div class="card contact reveal zoom"><h3>Trabajemos juntos</h3>
+<section id="contacto" class="contacto"><p class="kicker">10 · CONTACTO</p>
+<h2 class="big">TRABAJEMOS<br><span>JUNTOS</span></h2>
 <p>¿Tienes un proyecto, una oferta o simplemente quieres hablar de código e IA?</p>
-<div class="btns"><a class="btn solid" href="https://www.linkedin.com/in/daniel-mayoral-dev/">Escríbeme en LinkedIn</a><a class="btn ghost" href="https://github.com/mayoraldaniel301">Mi GitHub</a></div></div>
-</section>
-
-
-<section class="hshow" id="locura"><div class="sec-head reveal left"><span class="sec-num">11</span><h2>El escaparate</h2></div>
-<div class="htrack" id="htrack">
-<div class="hpanel"><b>MiDrive</b><p>Tu nube personal en tu PC. Rust, SQLite y Tailscale. 395 pruebas en verde y dos releases publicadas.</p></div>
-<div class="hpanel"><b>LetraSync</b><p>Marca los tiempos de la letra al ritmo y exporta SRT y ASS. 100% local, sin cuentas.</p></div>
-<div class="hpanel"><b>8× IA</b><p>Certificaciones de Anthropic, Google y Santander. La IA como herramienta diaria, no como humo.</p></div>
-<div class="hpanel"><b>Vídeo</b><p>Editor y creador de contenido musical. Código cuando se apaga el editor, ritmo cuando se enciende.</p></div>
-<div class="hpanel"><b>En público</b><p>Proyectos pequeños, uno cada vez, construyendo y aprendiendo delante de todo el mundo.</p></div>
-</div></section>
-<section><div class="kinetic" id="kinetic" aria-hidden="true">Daniel · Código · Ritmo · Daniel · Código · Ritmo ·</div></section>
-<section><div class="sec-head reveal left"><span class="sec-num">12</span><h2>MiDrive, distorsionado</h2></div>
-<canvas id="shader" aria-label="Imagen de MiDrive con distorsión WebGL que reacciona al scroll y al ratón"></canvas>
-<p class="music-note">Haz scroll rápido o pasa el ratón: la imagen se dobla y se separa en colores. Shader WebGL propio.</p></section>
-<div id="curtain"></div><button id="snd" type="button">🔇 Sonido</button>
-<footer><span>Daniel Mayoral · <a href="https://github.com/mayoraldaniel301">github.com/mayoraldaniel301</a></span><span>Hecho a mano, sin plantillas</span></footer>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-const words=["Rust","React","TypeScript","IA","Automatización","MiDrive","LetraSync","Vídeo"];
-const mt=document.getElementById('mtrack');
-const chunk=words.map(w=>`<span>${w} <b>✦</b></span>`).join('');
-mt.innerHTML=chunk+chunk;
-const roles=["Desarrollo web junior","Rust · React · TypeScript","Automatización e IA","Autor de MiDrive"];
-let ri=0,ci=0,del=false,pause=0;const el=document.getElementById('type');
-setInterval(()=>{if(pause>0){pause--;return}
-const w=roles[ri];
-if(!del){ci++;el.textContent=w.slice(0,ci);if(ci>=w.length){del=true;pause=16}}
-else{ci--;el.textContent=w.slice(0,ci);if(ci<=0){del=false;ri=(ri+1)%roles.length;pause=4}}},62);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.reveal').forEach((x,i)=>{x.style.transitionDelay=(i%4)*90+'ms';io.observe(x)});
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
-const b=e.target,n=+b.dataset.n,t0=performance.now(),dur=1500;
-(function tick(t){const p=Math.min(1,(t-t0)/dur);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
-document.querySelectorAll('.stat b').forEach(b=>cio.observe(b));
-const fine=matchMedia('(pointer:fine)').matches;
-if(fine){
-document.querySelectorAll('.tilt').forEach(card=>{
-card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
-card.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-5px)`});
-card.addEventListener('pointerleave',()=>{card.style.transform=''});
-});
-const glow=document.getElementById('glow');
-addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
-}
-const orbs=document.querySelectorAll('.orb'),bar=document.getElementById('bar');
-let ticking=false;
-addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
-const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-bar.style.width=(h>0?y/h*100:0)+'%';
-orbs.forEach(o=>{o.style.transform=`translateY(${y*parseFloat(o.dataset.par)}px)`});
-ticking=false})},{passive:true});
-fetch('https://api.github.com/users/mayoraldaniel301').then(r=>r.json()).then(u=>{
-document.getElementById('gh').textContent=`${u.public_repos} repositorios públicos · ${u.followers} seguidores · en GitHub desde ${new Date(u.created_at).getFullYear()}`;
-}).catch(()=>{document.getElementById('gh').textContent='github.com/mayoraldaniel301'});
-const frases=["Primera frase de la letra…","Segunda frase, sigue el ritmo…","Tercera frase, casi está…","Última frase. ¡Hecho!"];
-let fi=0,t0=null;const F=document.getElementById('frase'),S=document.getElementById('srt');
-document.getElementById('tap').onclick=()=>{const now=performance.now();if(t0===null)t0=now;
-const t=((now-t0)/1000).toFixed(2);S.textContent+=`[${t}s] ${frases[fi]}\n`;fi++;
-if(fi<frases.length)F.textContent=frases[fi];else{F.textContent='Letra sincronizada. Así funcionará LetraSync.';fi=0;t0=null}};
-
-(function(){const L=document.getElementById('loader'),P=document.getElementById('pct');let n=0;
-const iv=setInterval(()=>{n+=Math.ceil(Math.random()*14);if(n>=100){n=100;clearInterval(iv);
-setTimeout(()=>{L.classList.add('done');setTimeout(()=>L.remove(),1000)},220)}P.textContent=n},70)})();
-const man=document.getElementById('manifesto');
-man.innerHTML=man.innerHTML.split(/(<[^>]+>)/g).map(part=>part.startsWith('<')?part:part.split(/\s+/).filter(Boolean).map(w=>`<span class="w">${w}</span>`).join(' ')).join(' ');
-const mwords=man.querySelectorAll('.w');
-addEventListener('scroll',()=>{const r=man.getBoundingClientRect();
-const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
-mwords.forEach((w,i)=>w.classList.toggle('lit',i/mwords.length<p))},{passive:true});
-const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#';
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);
-const el=e.target,final=el.textContent;let frame=0;
-const iv=setInterval(()=>{frame++;el.textContent=final.split('').map((c,i)=>i<frame/2?c:chars[Math.floor(Math.random()*chars.length)]).join('');
-if(frame/2>=final.length){el.textContent=final;clearInterval(iv)}},42)}),{threshold:.6});
-document.querySelectorAll('.sec-num').forEach(x=>sio.observe(x));
-if(fine){
-const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
-let mx=-100,my=-100,rx=-100,ry=-100;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'},{passive:true});
-(function follow(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)})();
-document.querySelectorAll('a,button,.tilt,.tags span').forEach(el=>{
-el.addEventListener('pointerenter',()=>ring.classList.add('big'));
-el.addEventListener('pointerleave',()=>ring.classList.remove('big'))});
-document.querySelectorAll('.btn').forEach(b=>{
-b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
-b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`});
-b.addEventListener('pointerleave',()=>{b.style.transform=''})});
-}
-const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,ps=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-ps=Array.from({length:Math.min(110,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,v:Math.random()*.32+.07,o:Math.random()*.5+.15}))}
-rs();addEventListener('resize',rs);
-(function loop(){cx.clearRect(0,0,W,H);cx.fillStyle='#7dd3fc';
-ps.forEach(p=>{cx.globalAlpha=p.o;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
-p.y-=p.v;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}});
-cx.globalAlpha=1;requestAnimationFrame(loop)})();
-</script>
-<script>
-/* ===== Escena 3D WebGL (Three.js) con fallback elegante ===== */
-(function(){
-  if(!window.THREE) return; /* sin CDN: quedan las partículas 2D */
-  const hero=document.querySelector('.hero'); if(!hero) return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let renderer;
-  try{ renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'}); }
-  catch(e){ return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1, innerWidth<820?1.5:2));
-  renderer.domElement.id='webgl'; renderer.domElement.setAttribute('aria-hidden','true');
-  hero.prepend(renderer.domElement);
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x05070f,0.055);
-  const camera=new THREE.PerspectiveCamera(58,1,.1,100); camera.position.set(0,0,11);
-  const group=new THREE.Group(); group.position.x=innerWidth<820?0:2.6; scene.add(group);
-  /* Núcleo: toro anudado wireframe */
-  const knot=new THREE.Mesh(
-    new THREE.TorusKnotGeometry(2.05,.58,180,24),
-    new THREE.MeshStandardMaterial({color:0x0ea5e9,metalness:.85,roughness:.22,wireframe:true,transparent:true,opacity:.5}));
-  group.add(knot);
-  const core=new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.15,1),
-    new THREE.MeshStandardMaterial({color:0x2dd4bf,metalness:.7,roughness:.25,flatShading:true,transparent:true,opacity:.85}));
-  group.add(core);
-  /* Anillos orbitales */
-  const rings=[];
-  [[3.4,0x38bdf8,.5],[4.1,0xa78bfa,-.35],[4.8,0xf472b6,.22]].forEach(([r,c,tilt])=>{
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.012,8,220),
-      new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.55}));
-    ring.rotation.x=Math.PI/2.4+tilt; ring.rotation.y=tilt; group.add(ring); rings.push(ring);
-  });
-  /* Formas flotantes */
-  const shapes=[];
-  const geos=[new THREE.IcosahedronGeometry(.32,0),new THREE.OctahedronGeometry(.36,0),new THREE.TetrahedronGeometry(.4,0)];
-  const cols=[0x38bdf8,0x2dd4bf,0xa78bfa,0xf472b6];
-  for(let i=0;i<16;i++){
-    const m=new THREE.Mesh(geos[i%3],new THREE.MeshStandardMaterial({color:cols[i%4],metalness:.8,roughness:.3,flatShading:true,transparent:true,opacity:.9}));
-    const a=Math.random()*Math.PI*2, rad=3.6+Math.random()*3.4;
-    m.position.set(Math.cos(a)*rad,(Math.random()-.5)*6.4,Math.sin(a)*rad-1.5);
-    m.userData={s:.4+Math.random()*.9,o:Math.random()*Math.PI*2,y:m.position.y};
-    group.add(m); shapes.push(m);
-  }
-  /* Campo de partículas 3D */
-  const N=innerWidth<820?900:2200, pos=new Float32Array(N*3);
-  for(let i=0;i<N;i++){const r=4+Math.random()*9,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
-    pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=r*Math.cos(ph)*.62;pos[i*3+2]=r*Math.sin(ph)*Math.sin(th)-2;}
-  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const points=new THREE.Points(pg,new THREE.PointsMaterial({color:0x7dd3fc,size:.045,transparent:true,opacity:.8,depthWrite:false}));
-  scene.add(points);
-  scene.add(new THREE.AmbientLight(0x8899ff,.75));
-  const l1=new THREE.PointLight(0x38bdf8,2.4,40); l1.position.set(7,5,7); scene.add(l1);
-  const l2=new THREE.PointLight(0xf472b6,1.7,40); l2.position.set(-8,-4,5); scene.add(l2);
-  let mx=0,my=0,tx=0,ty=0,scrollP=0,visible=true;
-  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
-  addEventListener('scroll',()=>{scrollP=Math.min(1,scrollY/Math.max(1,hero.offsetHeight))},{passive:true});
-  function resize(){const w=hero.clientWidth||innerWidth,h=hero.offsetHeight||innerHeight;
-    renderer.setSize(innerWidth,h,false);camera.aspect=innerWidth/h;camera.updateProjectionMatrix();
-    group.position.x=innerWidth<820?0:2.6;}
-  resize(); addEventListener('resize',resize);
-  new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting)).observe(hero);
-  renderer.domElement.classList.add('on');
-  const clock=new THREE.Clock();
-  (function animate(){
-    requestAnimationFrame(animate);
-    if(!visible) return;
-    const t=clock.getElapsedTime(), sp=reduced?.15:1;
-    mx+=(tx-mx)*.045; my+=(ty-my)*.045;
-    group.rotation.y=t*.14*sp+mx*.55+scrollP*2.4;
-    group.rotation.x=my*.34+scrollP*.7;
-    group.position.y=Math.sin(t*.7)*.22-scrollP*2.6;
-    knot.rotation.x=t*.22*sp; knot.rotation.z=t*.1*sp;
-    core.rotation.y=-t*.4*sp; core.rotation.x=t*.26*sp;
-    const pulse=1+Math.sin(t*1.6)*.06; core.scale.set(pulse,pulse,pulse);
-    rings.forEach((r,i)=>{r.rotation.z=t*(.12+i*.06)*sp*(i%2?-1:1)});
-    shapes.forEach(m=>{m.rotation.x=t*m.userData.s;m.rotation.y=t*m.userData.s*.8;
-      m.position.y=m.userData.y+Math.sin(t*1.1+m.userData.o)*.34});
-    points.rotation.y=t*.03*sp+mx*.18; points.rotation.x=my*.1;
-    camera.position.x=mx*1.1; camera.position.y=-my*.7-scrollP*1.4;
-    camera.lookAt(group.position.x*.55,0,0);
-    renderer.render(scene,camera);
-  })();
-})();
-
-/* ===== GSAP + ScrollTrigger: scroll cinematográfico (fallback: reveals CSS) ===== */
-(function(){
-  if(!window.gsap||!window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced) return;
-  /* GSAP toma el control de los reveals */
-  document.querySelectorAll('.reveal').forEach(el=>{el.classList.remove('reveal','left','right','zoom','on');el.style.transitionDelay=''});
-  /* Entrada del hero */
-  gsap.timeline({defaults:{ease:'power3.out'}})
-    .from('.kicker',{y:26,autoAlpha:0,duration:.8},.15)
-    .from('.typing',{y:30,autoAlpha:0,duration:.8},'-=.45')
-    .from('.lead',{y:34,autoAlpha:0,duration:.85},'-=.55')
-    .from('.hero .btn',{y:28,autoAlpha:0,stagger:.12,duration:.7},'-=.5')
-    .from('.photo-wrap',{y:70,autoAlpha:0,rotate:4,scale:.92,duration:1.15,ease:'power4.out'},'-=.75')
-    .from('.badge-float',{scale:0,autoAlpha:0,stagger:.16,duration:.65,ease:'back.out(2.2)'},'-=.55')
-    .from('.scroll-hint',{autoAlpha:0,duration:.8},'-=.3');
-  /* Parallax del hero al salir */
-  gsap.to('.hero-grid',{y:-90,autoAlpha:.25,ease:'none',
-    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.photo-wrap',{y:70,rotate:-3,ease:'none',
-    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.marquee',{rotate:0,scale:1.04,ease:'none',
-    scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:true}});
-  /* Divisores de sección que se dibujan */
-  document.querySelectorAll('section .sec-head').forEach(head=>{
-    const line=document.createElement('div'); line.className='sec-line';
-    head.after(line);
-    gsap.to(line,{scaleX:1,duration:1.2,ease:'power3.out',
-      scrollTrigger:{trigger:head,start:'top 86%'}});
-  });
-  /* Cabeceras y bloques */
-  gsap.utils.toArray('.sec-head').forEach(head=>{
-    gsap.from(head,{x:-70,autoAlpha:0,duration:1,ease:'power3.out',
-      scrollTrigger:{trigger:head,start:'top 88%'}});
-  });
-  gsap.utils.toArray('section .card, section .term, section iframe').forEach(el=>{
-    gsap.from(el,{y:90,autoAlpha:0,rotateX:7,transformPerspective:1100,duration:1.15,ease:'power3.out',
-      scrollTrigger:{trigger:el,start:'top 90%'}});
-  });
-  /* Rejillas con stagger 3D */
-  gsap.utils.toArray('.stats, .grid').forEach(grid=>{
-    if(grid.closest('.method')) return;
-    gsap.from(grid.children,{y:80,autoAlpha:0,rotateX:-12,transformPerspective:900,stagger:.13,duration:.95,ease:'power3.out',
-      scrollTrigger:{trigger:grid,start:'top 88%'}});
-  });
-  /* Timeline */
-  gsap.utils.toArray('.tl .item').forEach((item,i)=>{
-    gsap.from(item,{x:i%2?70:-70,autoAlpha:0,duration:.95,ease:'power3.out',
-      scrollTrigger:{trigger:item,start:'top 90%'}});
-  });
-  /* Aptitudes en cascada */
-  gsap.from('.skills .tags span',{y:34,autoAlpha:0,scale:.8,stagger:.055,duration:.6,ease:'back.out(1.8)',
-    scrollTrigger:{trigger:'.skills .tags',start:'top 90%'}});
-  /* Método: pila que se encoge al apilarse */
-  gsap.utils.toArray('.method .cert').forEach((card,i,arr)=>{
-    if(i===arr.length-1) return;
-    gsap.to(card,{scale:.93,filter:'brightness(.72)',ease:'none',
-      scrollTrigger:{trigger:arr[i+1],start:'top bottom',end:'top top+=180',scrub:true}});
-  });
-  /* Contacto gigante */
-  gsap.from('.contact h3',{scale:.78,autoAlpha:0,duration:1.2,ease:'power4.out',
-    scrollTrigger:{trigger:'.contact',start:'top 82%'}});
-  gsap.from('footer',{autoAlpha:0,y:26,duration:.9,
-    scrollTrigger:{trigger:'footer',start:'top 96%'}});
-  addEventListener('load',()=>ScrollTrigger.refresh());
-})();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script>
-(function(){
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Lenis smooth scroll + GSAP sync */
-if(window.Lenis&&window.gsap&&!reduced){const lenis=new Lenis({lerp:.09});lenis.on('scroll',()=>window.ScrollTrigger&&ScrollTrigger.update());gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);window.__lenis=lenis;}
-/* Horizontal pinned showcase */
-if(window.gsap&&window.ScrollTrigger&&!reduced){const tr=document.getElementById('htrack');
-gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+80),ease:'none',scrollTrigger:{trigger:'#locura',start:'top 15%',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});}
-/* Kinetic type velocity skew */
-const kin=document.getElementById('kinetic');let lastY=scrollY,vel=0;
-(function loop(){const y=scrollY;vel+=(((y-lastY)*.35)-vel)*.08;lastY=y;
-if(kin&&!reduced)kin.style.transform='skewX('+Math.max(-8,Math.min(8,-vel))+'deg) translateX('+Math.sin(Date.now()/900)*14+'px)';
-requestAnimationFrame(loop)})();
-/* WebGL shader distortion on MiDrive image */
-const cv=document.getElementById('shader');
-if(cv){const gl=cv.getContext('webgl');if(gl){
-const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float uT,uV;uniform vec2 uM;
-void main(){vec2 uv=vec2(v.x,1.-v.y);float d=distance(uv,uM);
-float bulge=smoothstep(.45,0.,d)*.06;uv+=(uv-uM)*bulge;
-uv.x+=sin(uv.y*24.+uT*2.)*.012*uV;float s=.012*uV+.004*bulge*8.;
-gl_FragColor=vec4(texture2D(t,uv+vec2(s,0.)).r,texture2D(t,uv).g,texture2D(t,uv-vec2(s,0.)).b,1.);}`;
-function sh(ty,src){const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-const img=new Image();img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)};img.src='midrive.jpg';
-const uT=gl.getUniformLocation(pr,'uT'),uV=gl.getUniformLocation(pr,'uV'),uM=gl.getUniformLocation(pr,'uM');
-let mx=.5,my=.5,sv=0,ly=scrollY;
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
-function size(){const d=Math.min(devicePixelRatio||1,1.6);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)}size();addEventListener('resize',size);
-(function draw(t){const y=scrollY;sv+=((Math.min(Math.abs(y-ly)/28,1.6))-sv)*.07;ly=y;
-gl.uniform1f(uT,t/1000);gl.uniform1f(uV,reduced?0:sv);gl.uniform2f(uM,mx,my);
-gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(draw)})(0);
-}}
-/* Page-transition curtain on internal anchors */
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=document.querySelector(id);if(!el)return;e.preventDefault();
-const c=document.getElementById('curtain');
-if(window.gsap&&!reduced){gsap.timeline().set(c,{transformOrigin:'bottom'}).to(c,{scaleY:1,duration:.45,ease:'power3.inOut',onComplete:()=>{el.scrollIntoView();if(window.__lenis)__lenis.scrollTo(el)}}).set(c,{transformOrigin:'top'}).to(c,{scaleY:0,duration:.55,ease:'power3.inOut',delay:.05});}
-else el.scrollIntoView({behavior:'smooth'});}));
-/* Optional sound: tiny WebAudio blips on hover/click */
-let audio=null,sndOn=false;const btn=document.getElementById('snd');
-btn.onclick=()=>{sndOn=!sndOn;btn.textContent=sndOn?'🔊 Sonido':'🔇 Sonido';if(sndOn&&!audio)audio=new (window.AudioContext||window.webkitAudioContext)();};
-function blip(f){if(!sndOn||!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.18);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}
-document.querySelectorAll('a,button,.hpanel').forEach((el,i)=>{el.addEventListener('mouseenter',()=>blip(440+i*18));el.addEventListener('click',()=>blip(880))});
-/* Easter egg: Konami / typing DANIEL -> confetti rain */
-const seq=['d','a','n','i','e','l'];let pos=0;
-addEventListener('keydown',e=>{pos=(e.key.toLowerCase()===seq[pos])?pos+1:0;if(pos===seq.length){pos=0;
-for(let i=0;i<90;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=['#38bdf8','#2dd4bf','#f0abfc','#facc15'][i%4];document.body.appendChild(d);
-if(window.gsap)gsap.to(d,{y:innerHeight+40,rotation:Math.random()*720-360,x:'+='+(Math.random()*160-80),duration:2.2+Math.random()*1.4,ease:'power1.in',onComplete:()=>d.remove()});else setTimeout(()=>d.remove(),2500);}
-blip(660);setTimeout(()=>blip(880),120);setTimeout(()=>blip(1320),240);}});
-})();
-</script>
-</body></html>
+<div class="btns center"><a class="btn magnetic" href="https://www.linkedin.com/in/daniel-mayoral-dev/">Escríbeme en LinkedIn</a>
+<a class="btn ghost magnetic" href="https://github.com/mayoraldaniel301">Mi GitHub</a></div></section>
+</main>
+<footer>© 2026 Daniel Mayoral · Hecho con Vite, GSAP y Three.js · <a href="https://mayoraldaniel301.github.io/">mayoraldaniel301.github.io</a></footer>
+<button id="sound" aria-label="Sonido">🔇</button></body></html>
