@@ -2,10 +2,15 @@
 <title>Daniel Mayoral — Desarrollo web · Rust · React · IA</title>
 <meta name="description" content="Portfolio de Daniel Mayoral: autor de MiDrive, 8 certificaciones de IA, Rust, React y automatización.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,900&family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CoDZ5tLx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Rqm0z4NW.css">
+  <script type="module" crossorigin src="./assets/index-DUKVIZ_D.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-f3WhGlCL.css">
 </head><body>
-<div id="preloader"><div class="pre-name">DANIEL MAYORAL</div><div class="pre-num">0%</div><div class="pre-bar"><i></i></div></div>
+<div id="intro" role="dialog" aria-label="Apertura del portfolio"><div class="intro-panel intro-l"></div><div class="intro-panel intro-r"></div>
+<div class="intro-core"><div class="intro-dm">DM<span>.</span></div><div class="intro-name">DANIEL MAYORAL</div><div class="pre-num">0%</div><div class="pre-bar"><i></i></div>
+<button id="skip-intro" type="button">Entrar →</button></div></div>
+<div id="deck-ui"><div id="deck-counter" aria-live="polite">01 / 01</div><div id="deck-label"></div>
+<nav id="deck-dots" aria-label="Secciones del portfolio"></nav>
+<div id="deck-btns"><button id="deck-prev" type="button" aria-label="Sección anterior">↑</button><button id="deck-next" type="button" aria-label="Sección siguiente">↓</button></div></div>
 <div id="cursor"></div><div id="cursor-ring"></div><div id="progress"></div><div id="curtain"></div>
 <header><a class="logo" href="#inicio">DM<span>.</span></a><nav>
 <a href="#proyecto">Proyecto</a><a href="#certificaciones">Certificaciones</a><a href="#musica">Música</a><a href="#contacto">Contacto</a>
@@ -19,7 +24,7 @@
 <div class="btns reveal-hero"><a class="btn magnetic" href="https://github.com/mayoraldaniel301">Ver mi GitHub</a><a class="btn ghost magnetic" href="#proyecto">Ver proyecto ↓</a></div></div>
 <figure class="hero-photo reveal-hero"><img src="./foto.jpg" alt="Daniel Mayoral">
 <figcaption class="badge b1">MiDrive v0.1.2 publicada</figcaption><figcaption class="badge b2">8 certificaciones de IA</figcaption></figure>
-<div class="scroll-hint">SCROLL ↓</div></section>
+<div class="scroll-hint">DESLIZA O PULSA ↓</div></section>
 
 <div class="marquee"><div class="marquee-track" id="mq"></div></div>
 
@@ -48,7 +53,7 @@
 
 <section id="escaparate"><div class="hs-track" id="hs"></div></section>
 
-<section class="sec"><h2><em>03</em>Mi camino</h2><ol class="timeline">
+<section id="camino" class="sec"><h2><em>03</em>Mi camino</h2><ol class="timeline">
 <li><b>2026</b><div><h4>Primera certificación de IA</h4><p>Domina la IA con Gemini, con Santander Open Academy y Google.</p></div></li>
 <li><b>2026</b><div><h4>Claude Academy</h4><p>Cuatro insignias de Anthropic: Claude, Claude Code, Cowork y AI Fluency.</p></div></li>
 <li><b>2026</b><div><h4>MiDrive en público</h4><p>Primer proyecto publicado en GitHub, con release, capturas y auditoría de seguridad.</p></div></li>
@@ -57,24 +62,24 @@
 
 <section id="certificaciones" class="sec"><h2><em>04</em>Certificaciones de IA</h2><div class="grid" id="certs"></div></section>
 
-<section class="sec"><h2><em>05</em>Aptitudes</h2><div class="skills" id="skills"></div></section>
+<section id="aptitudes" class="sec"><h2><em>05</em>Aptitudes</h2><div class="skills" id="skills"></div></section>
 
 <section id="musica" class="sec"><h2><em>06</em>Lo que suena mientras programo</h2>
 <div class="spotify"><iframe title="Lucho RK en Spotify" src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p>Lucho RK, en bucle. Si no carga el reproductor, <a href="https://open.spotify.com/artist/1y6tVxTqgNfqxTayfohSKJ">escúchalo en Spotify</a>.</p></div></section>
 
-<section class="sec"><h2><em>07</em>En directo desde mi GitHub</h2>
+<section id="github" class="sec"><h2><em>07</em>En directo desde mi GitHub</h2>
 <div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>daniel@github — zsh</span></div>
 <p class="cmd">$ daniel --estado</p><p id="gh">Consultando GitHub…</p>
 <p class="cmd">$ daniel --ahora</p><p>Construyendo proyectos pequeños en público. Siguiente: LetraSync v2.</p></div></section>
 
-<section class="sec"><h2><em>08</em>Pruébame: mini LetraSync</h2><div class="demo">
+<section id="demo" class="sec"><h2><em>08</em>Pruébame: mini LetraSync</h2><div class="demo">
 <p>Mi proyecto, en miniatura. Pulsa al ritmo y marca cada frase:</p>
 <p id="frase">Primera frase de la letra…</p>
 <button id="tap" class="btn magnetic">Marcar frase</button>
 <pre id="srt"></pre></div></section>
 
-<section class="sec"><h2><em>09</em>Método de trabajo</h2><div class="metodo" id="metodo"></div></section>
+<section id="metodo-sec" class="sec"><h2><em>09</em>Método de trabajo</h2><div class="metodo" id="metodo"></div></section>
 
 <section id="contacto" class="contacto"><p class="kicker">10 · CONTACTO</p>
 <h2 class="big">TRABAJEMOS<br><span>JUNTOS</span></h2>
