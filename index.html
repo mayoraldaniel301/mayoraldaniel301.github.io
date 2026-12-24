@@ -3,15 +3,47 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Daniel Mayoral — Portfolio</title>
-<meta name="description" content="Daniel Mayoral: desarrollo web junior con Rust, React y TypeScript. Autor de MiDrive y LetraSync. 8 certificaciones de IA." />
+<title>Daniel Mayoral — Desarrollo web junior | Rust, React e IA</title>
+<meta name="description" content="Portfolio de Daniel Mayoral: desarrollo web junior con Rust, React y TypeScript. Autor de MiDrive y LetraSync, 8 certificaciones de IA y demo jugable." />
+<meta name="author" content="Daniel Mayoral" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#070812" />
+<link rel="canonical" href="https://mayoraldaniel301.github.io/" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="apple-touch-icon" href="./foto.jpg" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content="Daniel Mayoral — Portfolio" />
+<meta property="og:title" content="Daniel Mayoral — Desarrollo web junior | Rust, React e IA" />
+<meta property="og:description" content="Autor de MiDrive y LetraSync. 8 certificaciones de IA, GitHub en directo y demo jugable. Aprendo construyendo en público." />
+<meta property="og:url" content="https://mayoraldaniel301.github.io/" />
+<meta property="og:image" content="https://mayoraldaniel301.github.io/foto.jpg" />
+<meta property="og:image:alt" content="Daniel Mayoral" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Daniel Mayoral — Desarrollo web junior | Rust, React e IA" />
+<meta name="twitter:description" content="Autor de MiDrive y LetraSync. 8 certificaciones de IA y demo jugable." />
+<meta name="twitter:image" content="https://mayoraldaniel301.github.io/foto.jpg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://mayoraldaniel301.github.io/#daniel","name":"Daniel Mayoral","url":"https://mayoraldaniel301.github.io/","image":"https://mayoraldaniel301.github.io/foto.jpg","jobTitle":"Desarrollo web junior","knowsAbout":["Rust","React","TypeScript","SQLite","Automatización","Inteligencia artificial","Edición de vídeo"],"sameAs":["https://github.com/mayoraldaniel301","https://www.linkedin.com/in/daniel-mayoral-dev/"]},
+{"@type":"WebSite","name":"Daniel Mayoral — Portfolio","url":"https://mayoraldaniel301.github.io/","inLanguage":"es","author":{"@id":"https://mayoraldaniel301.github.io/#daniel"}},
+{"@type":"ItemList","name":"Proyectos de Daniel Mayoral","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"MiDrive","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","url":"https://github.com/mayoraldaniel301/Midrive","author":{"@id":"https://mayoraldaniel301.github.io/#daniel"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"LetraSync","applicationCategory":"MultimediaApplication","url":"https://github.com/mayoraldaniel301/LetraSync","author":{"@id":"https://mayoraldaniel301.github.io/#daniel"}}}]}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://api.github.com" crossorigin />
+<link rel="dns-prefetch" href="https://open.spotify.com" />
+<link rel="preload" as="image" href="./foto.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-BY8edH-M.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-aYtAfvY-.css">
+  <script type="module" crossorigin src="./assets/index-BRUyFih8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ZQO7NnDZ.css">
 </head>
 <body>
+<a class="skip" href="#contacto" data-goto="15">Saltar a contacto</a>
+<p id="announcer" class="sr-only" aria-live="polite"></p>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="fluid" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
@@ -43,7 +75,7 @@
 <div id="progress" aria-hidden="true"><span id="progressFill"></span></div>
 <div id="ghost" aria-hidden="true">01</div>
 
-<main id="deck">
+<main id="deck" aria-roledescription="Presentación por pantallas" aria-label="Portfolio de Daniel Mayoral">
   <!-- 01 INICIO -->
   <section class="screen" id="inicio" data-title="Inicio">
     <div class="wrap hero" data-drag>
@@ -55,12 +87,14 @@
           <button class="btn primary" type="button" data-goto="3">Ver proyectos</button>
           <button class="btn ghost" type="button" data-goto="15">Contactar</button>
         </div>
+        <p class="value" data-anim>Proyectos reales y publicados, con pruebas: MiDrive, LetraSync y 8 certificaciones de IA verificables.</p>
         <p class="hint" data-anim>Rueda, flechas o desliza para avanzar · arrastra el núcleo 3D</p>
       </div>
       <figure class="hero-photo" data-anim>
-        <img src="./foto.jpg" alt="Daniel Mayoral" />
+        <img src="./foto.jpg" alt="Retrato de Daniel Mayoral" width="680" height="850" fetchpriority="high" decoding="async" />
         <figcaption class="badge b1">MiDrive v0.1.2 publicada</figcaption>
         <figcaption class="badge b2">8 certificaciones de IA</figcaption>
+        <figcaption class="badge b3"><span class="dot-live" aria-hidden="true"></span>Abierto a aprender y colaborar</figcaption>
       </figure>
     </div>
     <div class="marquee" aria-hidden="true"><div class="marquee-track">RUST ✦ REACT ✦ TYPESCRIPT ✦ IA ✦ VÍDEO ✦ RUST ✦ REACT ✦ TYPESCRIPT ✦ IA ✦ VÍDEO ✦&nbsp;</div></div>
@@ -108,7 +142,7 @@
           <a class="btn ghost" href="https://github.com/mayoraldaniel301/Midrive/releases/tag/v0.1.2" target="_blank" rel="noopener">Release v0.1.2</a>
         </div>
       </div>
-      <figure class="shot tilt" data-anim><img src="./midrive.jpg" alt="MiDrive, explorador de archivos" /></figure>
+      <figure class="shot tilt" data-anim><img loading="lazy" decoding="async" width="1200" height="750" src="./midrive.jpg" alt="MiDrive, explorador de archivos" /></figure>
     </div>
   </section>
 
@@ -145,7 +179,7 @@
       <div class="grid showcase">
         <article class="card show" data-anim><img loading="lazy" decoding="async" src="./midrive.jpg" alt="Captura de MiDrive" /><h3>MiDrive v0.1.2</h3><p>Nube personal autoalojada: galería, álbumes protegidos, enlaces con contraseña y 2FA.</p><a href="https://github.com/mayoraldaniel301/Midrive" target="_blank" rel="noopener">Repositorio →</a></article>
         <article class="card show" data-anim><div class="show-art"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="show-art-txt">SRT · ASS · KARAOKE</span></div><h3>LetraSync</h3><p>Sincroniza letras frase a frase en local y exporta SRT/ASS para tus reels.</p><a href="https://github.com/mayoraldaniel301/LetraSync" target="_blank" rel="noopener">Repositorio →</a></article>
-        <article class="card show" data-anim><img src="./foto.jpg" alt="Daniel Mayoral" /><h3>En público</h3><p>Releases, notas claras y aprendizaje visible: GitHub y LinkedIn como escaparate.</p><a href="https://www.linkedin.com/in/daniel-mayoral-dev/" target="_blank" rel="noopener">LinkedIn →</a></article>
+        <article class="card show" data-anim><img loading="lazy" decoding="async" width="680" height="425" src="./foto.jpg" alt="Daniel Mayoral" /><h3>En público</h3><p>Releases, notas claras y aprendizaje visible: GitHub y LinkedIn como escaparate.</p><a href="https://www.linkedin.com/in/daniel-mayoral-dev/" target="_blank" rel="noopener">LinkedIn →</a></article>
       </div>
     </div>
   </section>
@@ -283,7 +317,7 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="screen" data-title="Contacto">
+  <section class="screen" id="contacto" data-title="Contacto">
     <div class="wrap narrow center">
       <p class="kicker" data-anim>16 · Contacto</p>
       <h2 class="mega2" data-anim>TRABAJEMOS<br/><span class="grad">JUNTOS</span></h2>
@@ -292,6 +326,7 @@
         <a class="btn primary" href="https://www.linkedin.com/in/daniel-mayoral-dev/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/mayoraldaniel301" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <div class="cta-row center" data-anim><button class="btn ghost small" type="button" data-goto="0">↑ Volver al inicio</button></div>
       <p class="muted" data-anim>Hecho con Vite, GSAP y Three.js · Escribe DANIEL para una sorpresa</p>
     </div>
   </section>
