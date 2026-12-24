@@ -94,6 +94,32 @@ footer{margin-top:64px;color:#94a3b8;text-align:center}
 <div class="reveal"><iframe src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator&theme=0" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Lucho RK en Spotify"></iframe>
 <p style="color:#94a3b8;margin-top:10px">Lucho RK, en bucle. Si no carga el reproductor, <a href="https://open.spotify.com/artist/1y6tVxTqgNfqxTayfohSKJ">escúchalo en Spotify</a>.</p></div>
 
+
+
+<h2 class="reveal">En directo desde mi GitHub</h2>
+<div class="card reveal" style="font-family:ui-monospace,Consolas,monospace;background:#020617">
+<p style="color:#4ade80">$ daniel --estado</p>
+<p id="gh" style="color:#e2e8f0">Consultando GitHub…</p>
+<p style="color:#4ade80;margin-top:10px">$ daniel --ahora</p>
+<p>Construyendo proyectos pequeños en público. Siguiente: LetraSync.</p></div>
+<script>
+fetch('https://api.github.com/users/mayoraldaniel301').then(r=>r.json()).then(u=>{
+document.getElementById('gh').textContent=`${u.public_repos} repositorios públicos · ${u.followers} seguidores · en GitHub desde ${new Date(u.created_at).getFullYear()}`;
+}).catch(()=>{document.getElementById('gh').textContent='github.com/mayoraldaniel301'});
+</script>
+<h2 class="reveal">Método de trabajo</h2>
+<div class="grid reveal">
+<div class="cert"><b>01 · Entender</b><br><small>Qué problema hay y para quién, antes de tocar código.</small></div>
+<div class="cert"><b>02 · Construir</b><br><small>Primera versión que ya funciona, en pequeño.</small></div>
+<div class="cert"><b>03 · Probar</b><br><small>Tests automáticos y uso real, como las 395 pruebas de MiDrive.</small></div>
+<div class="cert"><b>04 · Auditar</b><br><small>Revisión de seguridad antes de publicar, sin prisa.</small></div>
+<div class="cert"><b>05 · Publicar</b><br><small>Release con notas claras y ZIP listo para usar.</small></div>
+<div class="cert"><b>06 · Mejorar</b><br><small>Escuchar, corregir y sacar la siguiente versión.</small></div>
+</div>
+<h2 class="reveal">Contacto</h2>
+<div class="card reveal" style="text-align:center"><h3 style="color:#fff;font-size:1.6rem">Trabajemos juntos</h3>
+<p>¿Tienes un proyecto, una oferta o simplemente quieres hablar de código e IA?</p>
+<div class="btns"><a href="https://www.linkedin.com/in/daniel-mayoral-dev/">Escríbeme en LinkedIn</a><a class="alt" href="https://github.com/mayoraldaniel301">Mi GitHub</a></div></div>
 <footer>Daniel Mayoral · <a href="https://github.com/mayoraldaniel301">github.com/mayoraldaniel301</a> · Hecho a mano, sin plantillas</footer>
 </div>
 <script>
