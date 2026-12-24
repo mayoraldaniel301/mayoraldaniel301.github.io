@@ -107,6 +107,23 @@ fetch('https://api.github.com/users/mayoraldaniel301').then(r=>r.json()).then(u=
 document.getElementById('gh').textContent=`${u.public_repos} repositorios públicos · ${u.followers} seguidores · en GitHub desde ${new Date(u.created_at).getFullYear()}`;
 }).catch(()=>{document.getElementById('gh').textContent='github.com/mayoraldaniel301'});
 </script>
+
+<h2 class="reveal">Pruébame: mini LetraSync</h2>
+<div class="card reveal"><p>Mi próximo proyecto, en miniatura. Pulsa el botón al ritmo y marca cada frase:</p>
+<p id="frase" style="font-size:1.4rem;color:#fff;min-height:1.6em;margin:14px 0">Primera frase de la letra…</p>
+<button id="tap" style="padding:14px 28px;border:0;border-radius:999px;background:linear-gradient(90deg,#0284c7,#0d9488);color:#fff;font-weight:700;font-size:1rem;cursor:pointer">Marcar frase</button>
+<pre id="srt" style="margin-top:16px;color:#7dd3fc;white-space:pre-wrap"></pre></div>
+<script>
+const frases=["Primera frase de la letra…","Segunda frase, sigue el ritmo…","Tercera frase, casi está…","Última frase. ¡Hecho!"];
+let fi=0,t0=null;const F=document.getElementById('frase'),S=document.getElementById('srt');
+document.getElementById('tap').onclick=()=>{const now=performance.now();if(t0===null)t0=now;
+const t=((now-t0)/1000).toFixed(2);S.textContent+=`[${t}s] ${frases[fi]}\n`;fi++;
+if(fi<frases.length)F.textContent=frases[fi];else{F.textContent='Letra sincronizada. Así funcionará LetraSync.';fi=0;t0=null}};
+const glow=document.createElement('div');
+glow.style.cssText='position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#38bdf833,transparent 65%);transform:translate(-50%,-50%)';
+document.body.appendChild(glow);
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+</script>
 <h2 class="reveal">Método de trabajo</h2>
 <div class="grid reveal">
 <div class="cert"><b>01 · Entender</b><br><small>Qué problema hay y para quién, antes de tocar código.</small></div>
