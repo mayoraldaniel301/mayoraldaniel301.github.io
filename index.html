@@ -1,48 +1,106 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daniel Mayoral — Desarrollo web junior · Rust · React · IA</title>
-<meta name="description" content="Daniel Mayoral, creador empezando en desarrollo web. Autor de MiDrive, servidor de archivos autoalojado en Rust. 8 certificaciones de IA.">
+<title>Daniel Mayoral — Desarrollo web · Rust · React · IA</title>
+<meta name="description" content="Portfolio de Daniel Mayoral: autor de MiDrive, 8 certificaciones de IA, Rust, React y automatización.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a1428;color:#e2e8f0;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding:48px 20px 64px}
-.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #38bdf8}
-h1{margin:0;font-size:2.4rem;color:#fff}.sub{color:#7dd3fc;font-size:1.15rem;margin:6px 0}
-.btns a{display:inline-block;margin:8px 8px 0 0;padding:10px 18px;border-radius:999px;background:#38bdf8;color:#082f49;font-weight:700;text-decoration:none}
-.btns a.alt{background:transparent;color:#7dd3fc;border:2px solid #38bdf8}
-h2{color:#fff;margin-top:48px;border-bottom:2px solid #1e3a5f;padding-bottom:8px}
-.card{background:#0f1f3d;border:1px solid #1e3a5f;border-radius:16px;padding:22px}
-.card img{width:100%;border-radius:12px}
-.tags span{display:inline-block;background:#12325e;color:#bae6fd;border-radius:999px;padding:4px 12px;margin:4px 4px 0 0;font-size:.9rem}
-ul{padding-left:20px}a{color:#7dd3fc}footer{margin-top:56px;color:#94a3b8;font-size:.9rem}
-</style></head><body><div class="wrap">
-<div class="hero"><img src="foto.jpg" alt="Daniel Mayoral"><div>
-<h1>Daniel Mayoral</h1><p class="sub">Desarrollo web junior · Rust · React · TypeScript · IA</p>
-<p>Creador empezando a construir proyectos pequeños, un proyecto cada vez. Autor de <strong>MiDrive</strong> y con 8 certificaciones de IA.</p>
-<div class="btns"><a href="https://github.com/mayoraldaniel301">GitHub</a><a class="alt" href="https://www.linkedin.com/in/daniel-mayoral-dev/">LinkedIn</a></div>
-</div></div>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070d1d;color:#e2e8f0;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 400px at 15% 10%,#123a6b88,transparent),radial-gradient(700px 400px at 85% 30%,#0e749088,transparent),radial-gradient(600px 500px at 50% 90%,#1e3a8a66,transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.12) translateY(-20px)}}
+nav{position:sticky;top:0;backdrop-filter:blur(12px);background:#070d1dcc;padding:14px 24px;display:flex;justify-content:space-between;z-index:10}
+nav b{color:#fff}nav a{color:#bae6fd;text-decoration:none;margin-left:18px}
+.wrap{max-width:980px;margin:0 auto;padding:56px 20px 80px}
+.hero{display:flex;gap:34px;align-items:center;flex-wrap:wrap;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #38bdf8;box-shadow:0 0 50px #38bdf866;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);color:#fff;line-height:1.05}
+.grad{background:linear-gradient(90deg,#38bdf8,#2dd4bf,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing{color:#7dd3fc;font-size:1.25rem;min-height:1.6em}
+.cursor{display:inline-block;width:3px;height:1em;background:#38bdf8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns a{display:inline-block;margin:14px 10px 0 0;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#0284c7,#0d9488);color:#fff;font-weight:700;text-decoration:none;transition:.25s}
+.btns a:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0284c766}
+.btns a.alt{background:transparent;border:2px solid #38bdf8;color:#7dd3fc}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:52px 0}
+.stat{background:#0f1f3d99;border:1px solid #1e3a5f;border-radius:18px;padding:22px;text-align:center}
+.stat b{font-size:2.2rem;color:#38bdf8;display:block}
+h2{color:#fff;font-size:1.9rem;margin:56px 0 20px}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s ease}.reveal.on{opacity:1;transform:none}
+.card{background:#0f1f3dcc;border:1px solid #1e3a5f;border-radius:22px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#38bdf8;box-shadow:0 24px 50px #0009}
+.card img{width:100%;border-radius:14px}
+.tags span{display:inline-block;background:#12325e;color:#bae6fd;border-radius:999px;padding:5px 13px;margin:5px 5px 0 0;transition:.2s}
+.tags span:hover{background:#0284c7;color:#fff;transform:scale(1.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cert{background:#0f1f3d99;border:1px solid #1e3a5f;border-radius:16px;padding:18px;transition:.25s}
+.cert:hover{border-color:#2dd4bf;transform:translateY(-4px)}
+.cert b{color:#fff}.cert small{color:#94a3b8}
+.tl{border-left:3px solid #1e40af;padding-left:22px}.tl div{margin:0 0 22px;position:relative}
+.tl div:before{content:"";position:absolute;left:-31px;top:6px;width:15px;height:15px;border-radius:50%;background:#38bdf8;box-shadow:0 0 16px #38bdf8}
+a{color:#7dd3fc}iframe{border-radius:16px;width:100%}
+footer{margin-top:64px;color:#94a3b8;text-align:center}
+</style></head><body><div class="bg"></div>
+<nav><b>DM · Daniel Mayoral</b><span><a href="#proyecto">Proyecto</a><a href="#certs">Certificaciones</a><a href="#musica">Música</a><a href="https://www.linkedin.com/in/daniel-mayoral-dev/">LinkedIn</a></span></nav>
+<div class="wrap">
+<section class="hero"><img src="foto.jpg" alt="Daniel Mayoral"><div>
+<h1>Hola, soy <span class="grad">Daniel Mayoral</span></h1>
+<p class="typing"><span id="type"></span><span class="cursor"></span></p>
+<p style="max-width:560px">Creador empezando a construir proyectos pequeños, un proyecto cada vez. Autor de <strong>MiDrive</strong>, mi nube personal autoalojada, y editor de vídeo en mis ratos libres.</p>
+<div class="btns"><a href="https://github.com/mayoraldaniel301">Ver mi GitHub</a><a class="alt" href="https://www.linkedin.com/in/daniel-mayoral-dev/">Conectar en LinkedIn</a></div>
+</div></section>
 
-<h2>Proyecto destacado</h2>
-<div class="card"><img src="midrive.jpg" alt="MiDrive">
-<h3>MiDrive — tu nube personal autoalojada</h3>
-<p>Servidor de archivos personal en tu propio PC con Windows: Rust (axum) + SQLite, PWA en React/TypeScript, acceso privado con Tailscale, 2FA TOTP, galería, álbumes y carpetas compartidas con enlace, copias de seguridad y auditoría de seguridad aplicada en la v0.1.2.</p>
-<p><a href="https://github.com/mayoraldaniel301/Midrive">Ver en GitHub →</a> · <a href="https://github.com/mayoraldaniel301/Midrive/releases">Descargar release</a></p>
-<div class="tags"><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Tailscale</span><span>PWA</span><span>2FA</span></div></div>
+<div class="stats">
+<div class="stat"><b data-n="8">0</b>certificaciones de IA</div>
+<div class="stat"><b data-n="2">0</b>releases de MiDrive</div>
+<div class="stat"><b data-n="395">0</b>pruebas en verde</div>
+<div class="stat"><b data-n="15">0</b>aptitudes en LinkedIn</div>
+</div>
 
-<h2>Certificaciones de IA (8)</h2>
-<ul>
-<li>Claude 101 — Anthropic / Claude Academy</li>
-<li>Claude Code 101 — Anthropic / Claude Academy</li>
-<li>Introduction to Claude Cowork — Anthropic / Claude Academy</li>
-<li>AI Fluency: Framework and foundations — Anthropic / Claude Academy</li>
-<li>Domina la IA con Gemini — Santander Open Academy / Google</li>
-<li>ChatGPT e IA Generativa para Profesionales — Santander Open Academy</li>
-<li>IA Esencial: Primeros pasos y prompting — Santander Open Academy</li>
-<li>Introducción a la IA generativa — Google Skills</li>
-</ul>
+<h2 id="proyecto" class="reveal">Proyecto destacado</h2>
+<div class="card reveal"><img src="midrive.jpg" alt="MiDrive">
+<h3 style="color:#fff;font-size:1.5rem;margin:16px 0 8px">MiDrive — tu nube personal, en tu PC</h3>
+<p>Servidor de archivos autoalojado en Windows con Rust (axum) + SQLite y PWA en React/TypeScript. Acceso privado con Tailscale, 2FA TOTP, galería con álbumes, carpetas compartidas con enlace de solo lectura, copias de seguridad y una auditoría de seguridad aplicada en la v0.1.2.</p>
+<p style="margin-top:12px"><a href="https://github.com/mayoraldaniel301/Midrive">Código en GitHub →</a> · <a href="https://github.com/mayoraldaniel301/Midrive/releases">Descargar la última release</a></p>
+<div class="tags"><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Tailscale</span><span>PWA</span><span>2FA</span><span>API REST</span></div></div>
 
-<h2>Aptitudes</h2>
-<div class="tags"><span>Inteligencia artificial</span><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Automatización</span><span>Git</span><span>API REST</span><span>PWA</span><span>Ingeniería de prompts</span><span>Edición de vídeo</span></div>
+<h2 class="reveal">Mi camino</h2>
+<div class="tl reveal">
+<div><b style="color:#fff">2026 · Primeras certificaciones de IA</b><br>Google, Anthropic y Santander Open Academy: ocho en total.</div>
+<div><b style="color:#fff">MiDrive v0.1.0</b><br>Primera release pública: mi nube personal sale de mi PC al mundo.</div>
+<div><b style="color:#fff">Auditoría y v0.1.2</b><br>Carpetas compartidas y endurecimiento de seguridad tras auditar el código.</div>
+<div><b style="color:#fff">Lo siguiente</b><br>Más proyectos pequeños, en público, uno cada vez.</div>
+</div>
 
-<footer>Daniel Mayoral · <a href="https://github.com/mayoraldaniel301">github.com/mayoraldaniel301</a></footer>
-</div></body></html>
+<h2 id="certs" class="reveal">Certificaciones de IA</h2>
+<div class="grid reveal">
+<div class="cert"><b>Claude 101</b><br><small>Anthropic · Claude Academy</small></div>
+<div class="cert"><b>Claude Code 101</b><br><small>Anthropic · Claude Academy</small></div>
+<div class="cert"><b>Introduction to Claude Cowork</b><br><small>Anthropic · Claude Academy</small></div>
+<div class="cert"><b>AI Fluency</b><br><small>Anthropic · Claude Academy</small></div>
+<div class="cert"><b>Domina la IA con Gemini</b><br><small>Santander Open Academy · Google</small></div>
+<div class="cert"><b>ChatGPT e IA Generativa</b><br><small>Santander Open Academy</small></div>
+<div class="cert"><b>IA Esencial: prompting</b><br><small>Santander Open Academy</small></div>
+<div class="cert"><b>Introducción a la IA generativa</b><br><small>Google Skills</small></div>
+</div>
+
+<h2 class="reveal">Aptitudes</h2>
+<div class="tags reveal"><span>Inteligencia artificial</span><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Automatización</span><span>Git</span><span>API REST</span><span>PWA</span><span>Ingeniería de prompts</span><span>Tailscale</span><span>Edición de vídeo</span></div>
+
+<h2 id="musica" class="reveal">Lo que suena mientras programo</h2>
+<div class="reveal"><iframe src="https://open.spotify.com/embed/artist/4az97MtWmBQ5Db3GfDh9j9?utm_source=generator&theme=0" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Morad en Spotify"></iframe>
+<p style="color:#94a3b8;margin-top:10px">Morad, en bucle. Si no carga el reproductor, <a href="https://open.spotify.com/search/Morad">escúchalo en Spotify</a>.</p></div>
+
+<footer>Daniel Mayoral · <a href="https://github.com/mayoraldaniel301">github.com/mayoraldaniel301</a> · Hecho a mano, sin plantillas</footer>
+</div>
+<script>
+const roles=["Desarrollo web junior","Rust · React · TypeScript","Automatización e IA","Autor de MiDrive"];
+let ri=0,ci=0,del=false;const el=document.getElementById('type');
+setInterval(()=>{const w=roles[ri];el.textContent=w.slice(0,ci);
+if(!del){ci++;if(ci>w.length){del=true;ci=w.length;setTimeout(()=>{},900)}}
+else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length}}},del?45:85);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n;let c=0;const step=Math.max(1,Math.round(n/50));
+const t=setInterval(()=>{c+=step;if(c>=n){c=n;clearInterval(t)}b.textContent=c},30)});
+</script></body></html>
