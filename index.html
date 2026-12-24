@@ -57,6 +57,9 @@ footer{margin-top:64px;color:#94a3b8;text-align:center}
 <div class="stat"><b data-n="15">0</b>aptitudes en LinkedIn</div>
 </div>
 
+<h2 class="reveal">Sobre mí</h2>
+<div class="card reveal"><p>Soy Daniel, creador empezando en el desarrollo web. Aprendo construyendo: primero MiDrive, mi nube personal, y ahora más proyectos pequeños en público. Me muevo entre el código (Rust, React, TypeScript), la automatización y la IA, que uso a diario y en la que ya sumo ocho certificaciones.</p>
+<p style="margin-top:10px">Fuera del código soy editor de vídeo y creador de contenido musical, así que junto dos mundos: programar y crear. Busco aprender de gente del sector y conectar con quien construye cosas.</p></div>
 <h2 id="proyecto" class="reveal">Proyecto destacado</h2>
 <div class="card reveal"><img src="midrive.jpg" alt="MiDrive">
 <h3 style="color:#fff;font-size:1.5rem;margin:16px 0 8px">MiDrive — tu nube personal, en tu PC</h3>
@@ -103,4 +106,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
 document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n;let c=0;const step=Math.max(1,Math.round(n/50));
 const t=setInterval(()=>{c+=step;if(c>=n){c=n;clearInterval(t)}b.textContent=c},30)});
+</script><canvas id="stars" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
+<script>const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,ps=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.35+.08}))}
+rs();addEventListener('resize',rs);
+(function loop(){cx.clearRect(0,0,W,H);cx.fillStyle='#7dd3fc';ps.forEach(p=>{cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();p.y-=p.v;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}});requestAnimationFrame(loop)})();
 </script></body></html>
